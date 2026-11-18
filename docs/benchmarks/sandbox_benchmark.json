@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-11-18T22:44:16.915355+00:00",
+  "hardware": {
+    "cpu": "Apple A18 Pro",
+    "ram_gb": "8.0",
+    "os": "Darwin 25.4.0",
+    "python_version": "3.14.6"
+  },
+  "ast_security": {
+    "num_exploits_tested": 100,
+    "intercepted_count": 100,
+    "interception_rate_pct": 100.0,
+    "p50_screening_us": 13.21,
+    "p95_screening_us": 20.12,
+    "mean_screening_us": 15.68
+  },
+  "execution_overhead": {
+    "num_executions": 100,
+    "p50_latency_ms": 0.057,
+    "p95_latency_ms": 0.112,
+    "p99_latency_ms": 0.183,
+    "mean_latency_ms": 0.097
+  },
+  "self_healing": {
+    "trials_evaluated": 50,
+    "successfully_recovered": 50,
+    "recovery_rate_pct": 100.0,
+    "p50_repair_latency_ms": 0.162,
+    "mean_repair_latency_ms": 0.185
+  }
+}
