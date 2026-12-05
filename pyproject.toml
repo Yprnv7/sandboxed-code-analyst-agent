@@ -3,6 +3,7 @@ name = "sandboxed-code-analyst-agent"
 version = "0.1.0"
 description = "Stateful autonomous data analyst agent in isolated micro-sandbox with AST security and self-healing execution"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110.0",
