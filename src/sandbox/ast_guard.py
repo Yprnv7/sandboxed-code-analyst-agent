@@ -131,7 +131,7 @@ class ASTSecurityGuard(ast.NodeVisitor):
 
         try:
             tree = ast.parse(source_code)
-        except SyntaxError as e:
+        except (SyntaxError, ValueError, RecursionError) as e:
             elapsed_us = (time.perf_counter() - start_time) * 1_000_000.0
             return ASTAuditResult(
                 is_safe=False,
@@ -139,7 +139,7 @@ class ASTSecurityGuard(ast.NodeVisitor):
                     SecurityViolation(
                         violation_type=SecurityViolationType.DYNAMIC_EVAL,
                         detail=f"Syntax parsing failure: {e}",
-                        line_number=e.lineno,
+                        line_number=getattr(e, "lineno", None),
                     )
                 ],
                 ast_node_count=0,
@@ -147,7 +147,22 @@ class ASTSecurityGuard(ast.NodeVisitor):
             )
 
         visitor = cls()
-        visitor.visit(tree)
+        try:
+            visitor.visit(tree)
+        except RecursionError as e:
+            elapsed_us = (time.perf_counter() - start_time) * 1_000_000.0
+            return ASTAuditResult(
+                is_safe=False,
+                violations=[
+                    SecurityViolation(
+                        violation_type=SecurityViolationType.DYNAMIC_EVAL,
+                        detail=f"AST traversal depth exceeded: {e}",
+                        line_number=None,
+                    )
+                ],
+                ast_node_count=visitor.node_count,
+                analysis_latency_us=round(elapsed_us, 2),
+            )
         elapsed_us = (time.perf_counter() - start_time) * 1_000_000.0
 
         return ASTAuditResult(
